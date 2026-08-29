@@ -5,5 +5,33 @@
         "contenido": "programas",
         "categoria": "escuela",
         "fecha_creacion": "2026-08-28 21:53:09"
+    },
+    {
+        "id": 2,
+        "titulo": "ESPAÑOL",
+        "contenido": "LEtras",
+        "categoria": "Escuel",
+        "fecha_creacion": "2026-08-29 09:55:36"
+    },
+    {
+        "id": 3,
+        "titulo": "Musica",
+        "contenido": "cantantes",
+        "categoria": "Personal",
+        "fecha_creacion": "2026-08-29 09:55:57"
+    },
+    {
+        "id": 4,
+        "titulo": "Alicaciones",
+        "contenido": "varios",
+        "categoria": "Personal",
+        "fecha_creacion": "2026-08-29 09:56:16"
+    },
+    {
+        "id": 5,
+        "titulo": "Celular",
+        "contenido": "tecnologia",
+        "categoria": "Sistemas",
+        "fecha_creacion": "2026-08-29 09:56:49"
     }
 ]

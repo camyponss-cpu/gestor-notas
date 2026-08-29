@@ -12,9 +12,9 @@ Proyecto integrador desarrollado en Python para la creación, edición, eliminac
 - Manejo de errores de archivo y entradas del usuario
 
 ## Requisitos
-- Python 3.8 o superior
+- Python
 
 ## Instrucciones de Uso
 1. Ejecuta el archivo principal en la terminal:
-   ```bash
+  
    python notas.py

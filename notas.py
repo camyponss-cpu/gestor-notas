@@ -2,9 +2,7 @@ import json
 import os
 from datetime import datetime
 
-# Nombre del archivo donde se guardarán los datos
 ARCHIVO_NOTAS = "notas.json"
-
 
 def cargar_notas():
     """Lee el archivo JSON y devuelve la lista de notas.
@@ -17,8 +15,8 @@ def cargar_notas():
         with open(ARCHIVO_NOTAS, "r", encoding="utf-8") as archivo:
             return json.load(archivo)
     except (json.JSONDecodeError, OSError):
-        # Si ocurre un error al leer el archivo, evita que el programa falle
-        print("\n⚠️ No se pudieron cargar las notas previas. Se iniciará desde cero.")
+        
+        print("\n No se pudieron cargar las notas previas.")
         return []
 
 
@@ -28,14 +26,13 @@ def guardar_notas(notas):
         with open(ARCHIVO_NOTAS, "w", encoding="utf-8") as archivo:
             json.dump(notas, archivo, ensure_ascii=False, indent=4)
     except OSError:
-        print("\n⚠️ Ocurrió un error al intentar guardar en el archivo.")
+        print("\n Ocurrió un error al intentar guardar en el archivo.")
 
 
 def agregar_nota(notas):
     """Pide los datos de la nota al usuario y la agrega a la lista."""
     print("\n--- AGREGAR NUEVA NOTA ---")
 
-    # Validación básica: el título no puede estar en blanco
     titulo = input("Título de la nota: ").strip()
     while not titulo:
         print("El título es obligatorio.")
@@ -47,10 +44,8 @@ def agregar_nota(notas):
     if not categoria:
         categoria = "General"  # Valor por defecto si lo deja vacío
 
-    # Genera la fecha y hora actual automáticamente
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # Crea el diccionario de la nueva nota
     nueva_nota = {
         "id": len(notas) + 1,
         "titulo": titulo,
@@ -61,7 +56,7 @@ def agregar_nota(notas):
 
     notas.append(nueva_nota)
     guardar_notas(notas)
-    print("✅ ¡Nota guardada con éxito!")
+    print("¡Nota guardada con éxito!")
 
 
 def listar_notas(notas):
@@ -106,7 +101,7 @@ def buscar_nota(notas):
         print(f"\nSe encontraron {len(resultados)} nota(s):")
         listar_notas(resultados)
     else:
-        print("❌ No se encontraron coincidencias.")
+        print("No se encontraron coincidencias.")
 
 
 def editar_nota(notas):
@@ -150,12 +145,12 @@ def editar_nota(notas):
                 nota_encontrada["categoria"] = nueva_categoria
 
             guardar_notas(notas)
-            print("✅ ¡Nota editada correctamente!")
+            print("¡Nota editada correctamente!")
         else:
-            print("⚠️ No existe ninguna nota con ese ID.")
+            print("No existe ninguna nota con ese ID.")
 
     except ValueError:
-        print("⚠️ Error: Debes ingresar un número válido.")
+        print("Error: Debes ingresar un número válido.")
 
 
 def eliminar_nota(notas):
@@ -166,7 +161,7 @@ def eliminar_nota(notas):
 
     try:
         id_buscado = int(
-            input("\nIngresa el ID (número) de la nota que deseas eliminar: ")
+            input("\nIngresa el número de la nota que deseas eliminar: ")
         )
         nota_a_eliminar = None
 
@@ -178,19 +173,18 @@ def eliminar_nota(notas):
         if nota_a_eliminar:
             notas.remove(nota_a_eliminar)
 
-            # Reorganizar los IDs para que sigan en orden (1, 2, 3...)
             for idx, nota in enumerate(notas, start=1):
                 nota["id"] = idx
 
             guardar_notas(notas)
             print(
-                f"✅ Se eliminó la nota '{nota_a_eliminar['titulo']}' con éxito."
+                f" Se eliminó la nota '{nota_a_eliminar['titulo']}' con éxito."
             )
         else:
-            print("⚠️ No existe ninguna nota con ese ID.")
+            print("No existe ninguna nota con ese ID.")
 
     except ValueError:
-        print("⚠️ Error: Debes ingresar un número válido.")
+        print("Error: Debes ingresar un número válido.")
 
 
 def menu_principal():
@@ -224,9 +218,7 @@ def menu_principal():
             print("\n¡Gracias por usar el sistema de notas!")
             break
         else:
-            print("⚠️ Opción no válida. Ingresa un número del 1 al 6.")
+            print("Opción no válida. Ingresa un número del 1 al 6.")
 
-
-# Punto de entrada principal
 if __name__ == "__main__":
     menu_principal()
